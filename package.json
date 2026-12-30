@@ -1,0 +1,17 @@
+{
+  "name": "trust-dance-website",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "eleventy --serve --port=8120",
+    "build": "eleventy",
+    "check": "eleventy --quiet && node scripts/check.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0"
+  }
+}
