@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e9f0f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07171d" media="(prefers-color-scheme: dark)">
+{% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="trust.dance">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Before you follow a stranger, ask someone you trust. Below it, the steps of two dances.">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/touch.png">
+<link rel="preload" href="{% font "Floor" %}" as="font" type="font/woff2" crossorigin>
+<style>
+{% faces %}
+{% include "site.css" %}
+{%- for p in projects %}
+.door:nth-child({{ loop.index }}){--floor:light-dark({{ p.floor }},{{ p.floorDark or p.floor }});--span:{{ spans[loop.index0] }}{% if p.font %};--name:Door{{ loop.index0 }},Floor,sans-serif;--weight:{{ p.font[1] }}{% endif %}}
+{%- endfor %}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}><svg viewBox="-34 -56 68 112" aria-hidden="true"><g class="one">{% sole "sneaker", -17, 5, 0, "L", 0.7 %}</g><g class="two">{% sole "leather", 17, -5, 180, "L", 0.7 %}</g></svg>trust.dance</a>
+</header>
+<main>
+<div class="ask">
+  <div>
+{{ content | safe }}
+  </div>
+  <p class="you"><svg viewBox="-52 -56 104 112" aria-hidden="true">{% sole "sneaker", 25, -3, 176, "L" %}{% sole "sneaker", -25, 3, 186, "R" %}</svg><span>You are here</span></p>
+</div>
+<ul class="doors">
+  {%- for p in projects %}
+  <li class="door">
+    <div class="say">
+      <h2><a href="{{ p.url }}">{{ p.name }}</a></h2>
+      <p class="who">{{ p.who }}</p>
+      <p>{{ p.what }}</p>
+      <p class="state">{{ p.state }}</p>
+      <p class="to" aria-hidden="true">{{ p.url | host }}</p>
+    </div>
+    {% dance p, loop.index0 %}
+  </li>
+  {%- endfor %}
+</ul>
+</main>
+<footer>
+  <nav aria-label="Help and code">
+    {%- for p in projects %}{% if p.help %}
+    <a href="{{ p.help.url }}">{{ p.help.text }}</a>
+    {%- endif %}{% endfor %}
+    <a href="{{ site.github }}">All the code on GitHub</a>
+  </nav>
+  <p>No cookies and no tracking.</p>
+</footer>
+</body>
+</html>
